@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chidex Plumbing — Professional 24/7 Service | Lagos</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0c0c14;
+            color: #e8e8f0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== SUBTLE BACKGROUND ===== */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+
+        /* ===== STICKY EMERGENCY BAR ===== */
+        .emergency-sticky {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            padding: 12px 24px 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .emergency-sticky:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .emergency-sticky i {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .emergency-sticky .emergency-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .emergency-sticky .emergency-text .label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .emergency-sticky .emergency-text .number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 18px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(12, 12, 20, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            font-style: italic;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b8b8d0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-cta {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            transition: background 0.25s, transform 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: rgba(255, 255, 255, 0.15) !important;
+            transform: scale(1.02);
+            color: #fff !important;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 24px 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #b8b8d0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .hero-badge i {
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 10vw, 96px);
+            font-weight: 700;
+            font-style: italic;
+            color: #fff;
+            line-height: 1.08;
+            max-width: 850px;
+        }
+
+        .hero h1 .highlight {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .hero p {
+            font-size: clamp(16px, 1.6vw, 20px);
+            font-weight: 300;
+            color: #b0b0c8;
+            max-width: 580px;
+            margin: 20px 0 36px;
+        }
+
+        .hero p .city-highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.10);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.3s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 24px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 4vw, 48px);
+            font-weight: 700;
+            font-style: italic;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-title .muted {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #a8a8c0;
+            font-size: 17px;
+            max-width: 560px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 32px 20px;
+            text-align: center;
+            transition: background 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .service-card i {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 14px;
+            opacity: 0.7;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: #9898b0;
+            font-weight: 300;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 28px 22px;
+        }
+
+        .testimonial-card .stars {
+            color: #fff;
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 14px;
+            color: #c8c8e0;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-card .name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .testimonial-card .role {
+            font-size: 12px;
+            color: #8888a0;
+        }
+
+        /* ===== SIGN-UP SECTION ===== */
+        .signup-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 32px;
+            padding: 56px 32px;
+            text-align: center;
+        }
+
+        .signup-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.4vw, 42px);
+            font-weight: 700;
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .signup-section h2 .muted {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .signup-section .sub-text {
+            color: #a8a8c0;
+            font-weight: 300;
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .signup-form {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .signup-form .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .signup-form input {
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s, background 0.3s;
+            outline: none;
+        }
+
+        .signup-form input::placeholder {
+            color: #666680;
+        }
+
+        .signup-form input:focus {
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .signup-form .btn-signup {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .signup-form .btn-signup:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+            color: #666680;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-google:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-google i {
+            font-size: 20px;
+            color: #fff;
+            opacity: 0.7;
+        }
+
+        .signup-footer-text {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #666680;
+        }
+
+        .signup-footer-text a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.6;
+        }
+
+        .signup-footer-text a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-cta {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 32px;
+            padding: 56px 32px;
+        }
+
+        .contact-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.4vw, 42px);
+            font-weight: 700;
+            font-style: italic;
+            color: #fff;
+        }
+
+        .contact-cta h2 .muted {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .contact-cta .phone-big {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin: 14px 0 18px;
+            letter-spacing: 1px;
+        }
+
+        .contact-cta .phone-big:hover {
+            text-decoration: underline;
+        }
+
+        .contact-cta p {
+            color: #a0a0b8;
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        .contact-cta .location-tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 36px 24px 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            color: #666680;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        footer .footer-name {
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 20px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-cta {
+                padding: 8px 18px;
+                font-size: 12px !important;
+            }
+
+            .hero {
+                padding-top: 150px;
+            }
+
+            .emergency-sticky {
+                bottom: 18px;
+                right: 18px;
+                padding: 10px 16px 10px 14px;
+            }
+
+            .emergency-sticky .emergency-text .number {
+                font-size: 15px;
+            }
+
+            .emergency-sticky i {
+                font-size: 17px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 13px 28px;
+                font-size: 14px;
+            }
+
+            .signup-section {
+                padding: 36px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SUBTLE BACKGROUND ===== -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ===== STICKY EMERGENCY ===== -->
+    <a href="tel:+2347067048416" class="emergency-sticky">
+        <i class="fas fa-phone-alt"></i>
+        <span class="emergency-text">
+            <span class="label">Emergency 24/7</span>
+            <span class="number">+234 706 704 8416</span>
+        </span>
+    </a>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <a href="#" class="nav-logo">Chidex <span>Plumbing</span></a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#signup">Sign Up</a></li>
+            <li><a href="#contact" class="nav-cta"><i class="fas fa-phone" style="margin-right:6px;"></i> Call Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fas fa-shield-alt"></i> Licensed &amp; Insured
+        </div>
+        <h1>
+            Professional <br />
+            <span class="highlight">Plumbing</span> For Everyone
+        </h1>
+        <p>
+            Reliable, experienced, and always on time — serving homes and businesses across <span class="city-highlight">Lagos</span> with excellence.
+        </p>
+        <div class="hero-buttons">
+            <a href="tel:+2347067048416" class="btn-primary">
+                <i class="fas fa-phone-alt"></i> Call Now
+            </a>
+            <a href="#services" class="btn-secondary">
+                Explore Services <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services">
+        <h2 class="section-title">Everything <span class="muted">Plumbing</span></h2>
+        <p class="section-sub">From urgent repairs to full installations — we handle it all with skill and care across Lagos.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-wrench"></i>
+                <h3>Repairs</h3>
+                <p>Leaks, pipes, faucets, toilets — fixed right.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h3>Installations</h3>
+                <p>Heaters, sinks, showers, full systems.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-clock"></i>
+                <h3>Emergency 24/7</h3>
+                <p>Any time, we respond fast and ready.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-building"></i>
+                <h3>Commercial</h3>
+                <p>Offices, restaurants, apartments — we scale.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-home"></i>
+                <h3>Residential</h3>
+                <p>Every home deserves reliable flow.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-recycle"></i>
+                <h3>Eco-Friendly</h3>
+                <p>Sustainable solutions that save water.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials">
+        <h2 class="section-title">Client <span class="muted">Reviews</span></h2>
+        <p class="section-sub">What people across Lagos say about working with us.</p>
+
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <blockquote>"Fixed a major leak fast. Professional, clean, and fair price."</blockquote>
+                <div class="name">— Adaobi N.</div>
+                <div class="role">Homeowner, Lekki</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <blockquote>"They handled our office plumbing system perfectly. Highly skilled team."</blockquote>
+                <div class="name">— Emeka O.</div>
+                <div class="role">Business Owner, VI</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <blockquote>"Called at 2am, they showed up in 30 minutes. Absolute pros."</blockquote>
+                <div class="name">— Tunde A.</div>
+                <div class="role">Emergency Client, Surulere</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SIGN-UP SECTION ===== -->
+    <section id="signup">
+        <div class="signup-section">
+            <h2>Stay <span class="muted">Connected</span></h2>
+            <p class="sub-text">Sign up for plumbing tips, special offers, and service reminders.</p>
+
+            <div class="signup-form">
+                <div class="input-group">
+                    <input type="email" placeholder="Email address" required />
+                    <input type="password" placeholder="Password" required />
+                </div>
+                <button class="btn-signup">
+                    <i class="fas fa-envelope" style="margin-right:8px;"></i> Sign Up with Email
+                </button>
+
+                <div class="divider">or</div>
+
+                <button class="btn-google">
+                    <i class="fab fa-google"></i> Sign Up with Google
+                </button>
+
+                <p class="signup-footer-text">
+                    By signing up, you agree to our <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="contact-cta">
+            <h2>Need a plumber in <span class="muted">Lagos</span>? <br />We're here <span class="muted">right now</span>.</h2>
+            <a href="tel:+2347067048416" class="phone-big">
+                <i class="fas fa-phone-alt" style="font-size:0.8em;margin-right:10px;"></i> +234 706 704 8416
+            </a>
+            <p>📞 Available 24/7 — no voicemail, just real help.</p>
+            <div class="location-tag">
+                <i class="fas fa-map-pin" style="margin-right:6px;"></i> Serving Lagos &amp; surrounding areas
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        &copy; 2026 <span class="footer-name">Chidex Plumbing</span> &mdash; Trusted service for every home and business in Lagos.
+        <br style="display:block;margin-top:4px;" />
+        Built with care &amp; professionalism.
+    </footer>
+
+    <!-- ===== SUBTLE PARTICLE SCRIPT ===== -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            let particles = [];
+            const COUNT = 50;
+            const MAX_SPEED = 0.2;
+            const CONN_DIST = 120;
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.vx = (Math.random() - 0.5) * MAX_SPEED * 2;
+                    this.vy = (Math.random() - 0.5) * MAX_SPEED * 2;
+                    this.r = Math.random() * 1.5 + 0.5;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > w) this.vx *= -1;
+                    if (this.y < 0 || this.y > h) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+
+            function drawLines() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < CONN_DIST) {
+                            const alpha = (1 - dist / CONN_DIST) * 0.10;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => { p.update(); p.draw(); });
+                drawLines();
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ===== SIGN-UP BUTTON HANDLERS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailBtn = document.querySelector('.btn-signup');
+            if (emailBtn) {
+                emailBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const emailInput = document.querySelector('.signup-form input[type="email"]');
+                    const passInput = document.querySelector('.signup-form input[type="password"]');
+                    if (emailInput && passInput && emailInput.value && passInput.value) {
+                        alert('✅ Thank you for signing up, ' + emailInput.value + '! We\'ll keep you posted.');
+                        emailInput.value = '';
+                        passInput.value = '';
+                    } else {
+                        alert('⚠️ Please fill in both email and password.');
+                    }
+                });
+            }
+
+            const googleBtn = document.querySelector('.btn-google');
+            if (googleBtn) {
+                googleBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('🔐 Google Sign-Up would redirect to Google OAuth in production.');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
